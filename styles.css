@@ -1,0 +1,181 @@
+
+/* Configuración general */
+:root {
+    --fondo: #0b1120;
+    --superficie: #111c2e;
+    --texto: #e5edf7;
+    --secundario: #94a3b8;
+    --acento: #38bdf8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: "Segoe UI", sans-serif;
+    line-height: 1.7;
+}
+
+/* Navegación */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 10;
+    background: rgba(11, 17, 32, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid #263449;
+}
+
+nav {
+    max-width: 1100px;
+    margin: auto;
+    padding: 18px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: var(--texto);
+    font-size: 1.6rem;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.logo span,
+#inicio h1 span {
+    color: var(--acento);
+}
+
+nav ul {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
+nav ul a {
+    color: var(--secundario);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+nav ul a:hover {
+    color: var(--acento);
+}
+
+/* Secciones */
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 24px;
+}
+
+section {
+    padding: 110px 0;
+    scroll-margin-top: 65px;
+}
+
+#inicio {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+#inicio > p:first-child {
+    color: var(--acento);
+    letter-spacing: 3px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+#inicio h1 {
+    font-size: clamp(2.8rem, 7vw, 5rem);
+    line-height: 1.15;
+    margin: 15px 0;
+}
+
+#inicio h2 {
+    color: var(--secundario);
+    font-size: clamp(1.3rem, 3vw, 2rem);
+    font-weight: 400;
+}
+
+#inicio p:not(:first-child) {
+    max-width: 600px;
+    margin: 20px 0;
+    color: var(--secundario);
+}
+
+#inicio a,
+#contacto a {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 22px;
+    color: var(--acento);
+    border: 1px solid var(--acento);
+    border-radius: 6px;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+#inicio a:hover,
+#contacto a:hover {
+    background: var(--acento);
+    color: var(--fondo);
+}
+
+section h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+section p {
+    color: var(--secundario);
+    max-width: 750px;
+}
+
+#sobre-mi,
+#proyectos {
+    border-top: 1px solid #263449;
+}
+
+#habilidades {
+    background: var(--superficie);
+    padding: 45px;
+    border-radius: 12px;
+}
+
+#contacto {
+    padding-bottom: 140px;
+}
+
+/* Adaptación a móviles */
+@media (max-width: 650px) {
+    nav {
+        align-items: flex-start;
+        gap: 15px;
+        flex-direction: column;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        gap: 12px 18px;
+    }
+
+    section {
+        padding: 85px 0;
+    }
+
+    #habilidades {
+        padding: 25px;
+    }
+}
